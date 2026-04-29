@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convalis Solutions — Strategic B2B Solutions for a Connected World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --stone:       #F4F0E8;
+      --stone-dark:  #EAE5D8;
+      --ink:         #1A1814;
+      --ink-mid:     #3D3930;
+      --ink-soft:    #6B6660;
+      --blue:        #2B3A8C;
+      --blue-mid:    #4A5CA8;
+      --blue-light:  #8A9AC8;
+      --blue-pale:   rgba(43,58,140,0.08);
+      --rule:        rgba(26,24,20,0.1);
+      --rule-strong: rgba(26,24,20,0.2);
+      --t:           0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: var(--stone);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--stone); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 5vw;
+      transition: background var(--t), border-color var(--t);
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(244,240,232,0.95);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--rule);
+    }
+
+    .nav-logo {
+      display: block;
+      height: 44px;
+      overflow: hidden;
+    }
+
+    .nav-logo img {
+      height: 220px;
+      width: auto;
+      display: block;
+      margin-top: -88px;
+      margin-left: -44px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color var(--t);
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      padding: 0.55rem 1.4rem !important;
+      background: var(--blue) !important;
+      color: var(--stone) !important;
+      border-radius: 2px;
+      transition: background var(--t) !important;
+    }
+
+    .nav-cta:hover { background: var(--blue-mid) !important; color: var(--stone) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 5vw 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      top: 0; right: 0;
+      width: 52%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(43,58,140,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(43,58,140,0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to left, rgba(0,0,0,0.5), transparent 70%);
+    }
+
+    .hero-logo-mark {
+      position: absolute;
+      top: 50%;
+      right: 5vw;
+      transform: translateY(-50%);
+      width: clamp(260px, 30vw, 440px);
+      height: auto;
+      opacity: 0.07;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-blue-line {
+      position: absolute;
+      top: 0; right: 44%;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 5%, var(--blue) 30%, var(--blue-light) 70%, transparent 95%);
+      opacity: 0.25;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow-rule {
+      width: 40px; height: 1px;
+      background: var(--blue);
+    }
+
+    .hero-eyebrow-text {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.4rem, 7.8vw, 8rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin-bottom: 2.8rem;
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--blue);
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+      gap: 3rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      max-width: 400px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 2;
+    }
+
+    .hero-scroll-line {
+      width: 1px; height: 52px;
+      background: linear-gradient(to bottom, var(--blue), transparent);
+      animation: lineBreath 2.2s ease-in-out infinite;
+    }
+
+    .hero-scroll-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    @keyframes lineBreath {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50%       { transform: scaleY(0.45); opacity: 0.45; }
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      background: var(--blue);
+      color: var(--stone);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background var(--t), transform var(--t);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-mid);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background var(--t), border-color var(--t);
+    }
+
+    .btn-secondary:hover {
+      background: var(--stone-dark);
+      border-color: var(--blue-light);
+    }
+
+    /* ── STATS ── */
+    #stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .stat-item {
+      padding: 3rem 4vw;
+      border-right: 1px solid var(--rule);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.8rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-number span { color: var(--blue); }
+
+    .stat-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* ── SECTION BASE ── */
+    .section-marker {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-marker::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--blue);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--blue-mid);
+    }
+
+    .section-body {
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--ink-soft);
+    }
+
+    /* ── ABOUT ── */
+    #about { border-top: 1px solid var(--rule); }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 6vw;
+      align-items: start;
+      padding: 7rem 5vw;
+    }
+
+    .about-statement {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--ink-mid);
+      border-left: 2px solid var(--blue);
+      padding-left: 1.8rem;
+      margin-top: 3rem;
+    }
+
+    .about-blocks { display: flex; flex-direction: column; }
+
+    .about-block {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .about-block:first-child { border-top: 1px solid var(--rule); }
+
+    .about-block-label {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.8rem;
+    }
+
+    .about-block p {
+      font-size: 0.93rem;
+      line-height: 1.82;
+      color: var(--ink-soft);
+    }
+
+    /* ── VALUES ── */
+    #values {
+      background: var(--blue);
+      color: var(--stone);
+    }
+
+    #values .section-marker       { color: var(--blue-light); }
+    #values .section-marker::before { background: var(--blue-light); }
+    #values .section-title        { color: var(--stone); }
+    #values .section-title em     { color: rgba(244,240,232,0.65); }
+
+    .values-wrap { padding: 7rem 5vw; }
+
+    .values-header {
+      text-align: center;
+      max-width: 540px;
+      margin: 0 auto 4rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      border-top: 1px solid rgba(244,240,232,0.12);
+      border-left: 1px solid rgba(244,240,232,0.12);
+    }
+
+    .value-card {
+      padding: 2.5rem;
+      border-right: 1px solid rgba(244,240,232,0.12);
+      border-bottom: 1px solid rgba(244,240,232,0.12);
+      position: relative;
+      overflow: hidden;
+      transition: background var(--t);
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--blue-light);
+      transition: height 0.5s ease;
+    }
+
+    .value-card:hover { background: rgba(244,240,232,0.06); }
+    .value-card:hover::before { height: 100%; }
+
+    .value-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--blue-light);
+      opacity: 0.6;
+      margin-bottom: 1.4rem;
+      letter-spacing: 0.2em;
+    }
+
+    .value-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--stone);
+      margin-bottom: 0.8rem;
+    }
+
+    .value-card-text {
+      font-size: 0.85rem;
+      line-height: 1.78;
+      color: rgba(244,240,232,0.52);
+    }
+
+    /* ── SERVICES ── */
+    #services { border-top: 1px solid var(--rule); }
+
+    .services-inner { padding: 7rem 5vw; }
+
+    .services-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+      align-items: end;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+    }
+
+    .service-card {
+      padding: 3rem;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+      overflow: hidden;
+      transition: background var(--t);
+    }
+
+    .service-card:hover { background: var(--stone-dark); }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      font-weight: 300;
+      color: var(--rule-strong);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      transition: color var(--t), opacity var(--t);
+    }
+
+    .service-card:hover .service-num {
+      color: var(--blue-light);
+      opacity: 0.5;
+    }
+
+    .service-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-desc {
+      font-size: 0.87rem;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    .service-arrow {
+      position: absolute;
+      bottom: 2rem; right: 2rem;
+      width: 32px; height: 32px;
+      border: 1px solid var(--rule-strong);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translate(6px, 6px);
+      transition: opacity var(--t), transform var(--t), border-color var(--t);
+    }
+
+    .service-card:hover .service-arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+      border-color: var(--blue);
+    }
+
+    /* ── INDUSTRIES ── */
+    #industries {
+      background: var(--stone-dark);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .industries-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6vw;
+      align-items: center;
+      padding: 7rem 5vw;
+    }
+
+    .industries-list { display: flex; flex-direction: column; }
+
+    .industry-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+      transition: padding-left var(--t);
+      cursor: default;
+    }
+
+    .industry-item:first-child { border-top: 1px solid var(--rule); }
+    .industry-item:hover { padding-left: 0.6rem; }
+
+    .industry-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .industry-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      opacity: 0.5;
+      width: 1.5rem;
+    }
+
+    .industry-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .industry-tag {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-pale);
+      padding: 0.32rem 0.85rem;
+      border-radius: 100px;
+    }
+
+    /* ── SUSTAINABILITY ── */
+    #sustainability { border-top: 1px solid var(--rule); }
+
+    .sustain-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6vw;
+      align-items: center;
+      padding: 7rem 5vw;
+    }
+
+    .sustain-statement {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--ink-mid);
+      margin: 2rem 0;
+    }
+
+    .sustain-statement strong {
+      font-style: normal;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .sustain-visual-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--rule);
+    }
+
+    .sustain-block {
+      background: var(--stone);
+      padding: 2.5rem;
+      transition: background var(--t);
+    }
+
+    .sustain-block:hover { background: var(--stone-dark); }
+
+    .sustain-block-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+    .sustain-block-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .sustain-block-text {
+      font-size: 0.8rem;
+      line-height: 1.72;
+      color: var(--ink-soft);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--blue);
+      color: var(--stone);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6vw;
+      align-items: start;
+      padding: 7rem 5vw;
+    }
+
+    #contact .section-marker        { color: var(--blue-light); }
+    #contact .section-marker::before { background: var(--blue-light); }
+    #contact .section-title         { color: var(--stone); }
+    #contact .section-title em      { color: rgba(244,240,232,0.65); }
+
+    .contact-intro {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: rgba(244,240,232,0.55);
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .contact-details { display: flex; flex-direction: column; }
+
+    .contact-detail {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(244,240,232,0.1);
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 1rem;
+      align-items: baseline;
+    }
+
+    .contact-detail:first-child { border-top: 1px solid rgba(244,240,232,0.1); }
+
+    .contact-detail-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+    }
+
+    .contact-detail-value {
+      font-size: 0.9rem;
+      color: rgba(244,240,232,0.82);
+    }
+
+    .contact-detail-value a {
+      color: rgba(244,240,232,0.82);
+      text-decoration: none;
+      transition: color var(--t);
+    }
+
+    .contact-detail-value a:hover { color: var(--stone); }
+
+    .contact-form { display: grid; gap: 1.2rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .form-group label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(244,240,232,0.38);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(244,240,232,0.07);
+      border: 1px solid rgba(244,240,232,0.14);
+      border-radius: 2px;
+      color: var(--stone);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      padding: 0.9rem 1rem;
+      outline: none;
+      transition: border-color var(--t), background var(--t);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(244,240,232,0.22); }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: rgba(138,154,200,0.6);
+      background: rgba(138,154,200,0.08);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    #contact .btn-primary {
+      background: var(--stone);
+      color: var(--blue);
+    }
+
+    #contact .btn-primary:hover {
+      background: rgba(244,240,232,0.88);
+      transform: translateY(-2px);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1C2660;
+      border-top: 1px solid rgba(244,240,232,0.06);
+      padding: 3.5rem 5vw 2rem;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+      margin-bottom: 1rem;
+      opacity: 0.92;
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: rgba(244,240,232,0.35);
+      max-width: 260px;
+      margin-top: 0.4rem;
+    }
+
+    .footer-col h4 {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .footer-col ul li a {
+      font-size: 0.82rem;
+      color: rgba(244,240,232,0.4);
+      text-decoration: none;
+      transition: color var(--t);
+    }
+
+    .footer-col ul li a:hover { color: var(--stone); }
+
+    .footer-bottom {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(244,240,232,0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: rgba(244,240,232,0.22);
+      grid-column: 1 / -1;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .about-inner,
+      .industries-inner,
+      .sustain-inner,
+      .contact-inner,
+      .services-header { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .services-grid { grid-template-columns: 1fr; }
+
+      #stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(3) { border-right: 1px solid var(--rule); }
+
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .sustain-visual-wrap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#">
+      <img src="Kurumsalkimlik/convalisorg.slogan.png" alt="Convalis Solutions — Connecting Values" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#sustainability">Sustainability</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-pattern"></div>
+    <img class="hero-logo-mark" src="Kurumsalkimlik/convalisorg.logo.png" alt="" aria-hidden="true" />
+    <div class="hero-blue-line"></div>
+
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-rule"></div>
+      <span class="hero-eyebrow-text">Connecting Values</span>
+    </div>
+
+    <h1 class="hero-title">
+      Bridging Global<br>
+      Markets &amp; <em>Industry<br>Leaders</em>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-subtitle">
+        Strategic B2B Solutions for a Connected World.<br>
+        Pioneering Tomorrow's Industry.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">
+          Explore Services
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span class="hero-scroll-label">Scroll</span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div id="stats">
+    <div class="stat-item fade-up">
+      <div class="stat-number">25<span>+</span></div>
+      <div class="stat-label">Years Industry Experience</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-number">20<span>+</span></div>
+      <div class="stat-label">Global Markets</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-number">200<span>+</span></div>
+      <div class="stat-label">Solutions Delivered</div>
+    </div>
+    <div class="stat-item fade-up">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Connecting Values</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="fade-up">
+        <div class="section-marker">About Convalis</div>
+        <h2 class="section-title">Built to Bridge.<br><em>Driven by Values.</em></h2>
+        <blockquote class="about-statement">
+          "Founded from a vision — to create a bridge between world-class manufacturers and discerning clients across global markets."
+        </blockquote>
+      </div>
+
+      <div class="about-blocks">
+        <div class="about-block fade-up">
+          <div class="about-block-label">Our Expertise</div>
+          <p>Founded by industry veterans with decades of experience in packaging and food industry. Convalis Solutions was born from a vision: to create a bridge between world-class manufacturers and discerning clients across global markets.</p>
+        </div>
+        <div class="about-block fade-up">
+          <div class="about-block-label">Our Leverage</div>
+          <p>Based in Klagenfurt, Austria, we leverage our European roots and global network to provide strategic representation, expert consulting, and comprehensive trading services in flexible packaging components and food &amp; biotechnology ingredients.</p>
+        </div>
+        <div class="about-block fade-up">
+          <div class="about-block-label">Our Offering</div>
+          <p>From market entry to long-term commercial partnerships, Convalis Solutions offers a full spectrum of B2B intermediary services tailored to your needs with hands-on industry experience, trusted relationships, and unwavering commitment to our partners' growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section id="values">
+    <div class="values-wrap">
+      <div class="values-header fade-up">
+        <div class="section-marker" style="justify-content:center">Connecting Values</div>
+        <h2 class="section-title">Why Partners<br>Choose Convalis</h2>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card fade-up">
+          <div class="value-num">01</div>
+          <div class="value-card-title">Deep Industry Expertise</div>
+          <p class="value-card-text">Over 25 years of hands-on experience in flexible packaging and food industry.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-num">02</div>
+          <div class="value-card-title">Global Network</div>
+          <p class="value-card-text">Trusted relationships with premium partners across Asia, Europe, and the Americas. We carefully select our partners, ensuring quality at every level.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-num">03</div>
+          <div class="value-card-title">European Hub</div>
+          <p class="value-card-text">Strategically headquartered in Austria, the gateway to Central and Eastern European markets.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-num">04</div>
+          <div class="value-card-title">Custom-Made Solutions</div>
+          <p class="value-card-text">Every partnership is carefully curated to deliver maximum value for both parties.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-num">05</div>
+          <div class="value-card-title">Holistic Value Creation</div>
+          <p class="value-card-text">We go beyond transaction facilitation: we advise on pricing, positioning, compliance, and long-term growth strategy for all parties involved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="services-header">
+        <div class="fade-up">
+          <div class="section-marker">Strategic Solutions</div>
+          <h2 class="section-title">What We<br><em>Offer</em></h2>
+        </div>
+        <p class="section-body fade-up" style="align-self:end">Comprehensive B2B intermediary services — from representation to sustainability transformation.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card fade-up">
+          <div class="service-num">01</div>
+          <h3 class="service-title">Representation &amp; Trading</h3>
+          <p class="service-desc">Strategic brand representation connecting premium manufacturers with target markets across Europe and beyond.</p>
+          <div class="service-arrow">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-num">02</div>
+          <h3 class="service-title">Consulting</h3>
+          <p class="service-desc">Expert advisory services leveraging decades of industry experience in flexible packaging and biotechnology sectors.</p>
+          <div class="service-arrow">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-num">03</div>
+          <h3 class="service-title">Supply Chain Sourcing</h3>
+          <p class="service-desc">Comprehensive supply chain solutions from reliable suppliers worldwide for packaging components and food ingredient materials.</p>
+          <div class="service-arrow">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="service-card fade-up">
+          <div class="service-num">04</div>
+          <h3 class="service-title">Sustainability Transformation</h3>
+          <p class="service-desc">Strategic sustainability transformation ensuring long-term resilience and value creation in an evolving global landscape.</p>
+          <div class="service-arrow">
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="industries">
+    <div class="industries-inner">
+      <div class="fade-up">
+        <div class="section-marker">Industries We Serve</div>
+        <h2 class="section-title">Sectors at the<br>Core of <em>Our Work</em></h2>
+        <p class="section-body" style="margin-top:1.5rem; max-width:360px">Our expertise is concentrated where it matters most — the industries that feed, protect, and advance the world.</p>
+      </div>
+
+      <div class="industries-list">
+        <div class="industry-item fade-up">
+          <div class="industry-left">
+            <span class="industry-num">01</span>
+            <span class="industry-name">Food</span>
+          </div>
+          <span class="industry-tag">Ingredients &amp; Trading</span>
+        </div>
+        <div class="industry-item fade-up">
+          <div class="industry-left">
+            <span class="industry-num">02</span>
+            <span class="industry-name">Biotechnology</span>
+          </div>
+          <span class="industry-tag">Research &amp; Innovation</span>
+        </div>
+        <div class="industry-item fade-up">
+          <div class="industry-left">
+            <span class="industry-num">03</span>
+            <span class="industry-name">Packaging</span>
+          </div>
+          <span class="industry-tag">Flexible &amp; Sustainable</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUSTAINABILITY -->
+  <section id="sustainability">
+    <div class="sustain-inner">
+      <div class="fade-up">
+        <div class="section-marker">Sustainability</div>
+        <h2 class="section-title">Driving Circular<br>Economy <em>Principles</em></h2>
+        <p class="sustain-statement">
+          "Economic growth and <strong>environmental stewardship</strong> go hand in hand."
+        </p>
+        <p class="section-body">
+          At Convalis Solutions, sustainability is not an afterthought — it's at the core of everything we do. Through strategic partnerships with eco-conscious manufacturers and clients, we're driving the transition towards a circular economy in the flexible packaging, paper, food ingredients, and biotechnology sectors.
+        </p>
+      </div>
+
+      <div class="sustain-visual-wrap fade-up">
+        <div class="sustain-block">
+          <div class="sustain-block-icon">♻️</div>
+          <div class="sustain-block-title">Circular Economy</div>
+          <p class="sustain-block-text">Closing the loop through strategic material selection and lifecycle thinking.</p>
+        </div>
+        <div class="sustain-block">
+          <div class="sustain-block-icon">🌱</div>
+          <div class="sustain-block-title">Eco-Conscious Partners</div>
+          <p class="sustain-block-text">Curated network of manufacturers committed to environmental responsibility.</p>
+        </div>
+        <div class="sustain-block">
+          <div class="sustain-block-icon">🔬</div>
+          <div class="sustain-block-title">Bio-Innovation</div>
+          <p class="sustain-block-text">Bridging biotechnology advances with real-world sustainable applications.</p>
+        </div>
+        <div class="sustain-block">
+          <div class="sustain-block-icon">🌐</div>
+          <div class="sustain-block-title">Global Standards</div>
+          <p class="sustain-block-text">Aligning partnerships with evolving international sustainability frameworks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="fade-up">
+        <div class="section-marker">Contact</div>
+        <h2 class="section-title">Ready to<br><em>Connect Values?</em></h2>
+        <p class="contact-intro">We're here to answer your questions and discuss how Convalis Solutions can help your business thrive in global markets.</p>
+
+        <div class="contact-details">
+          <div class="contact-detail">
+            <span class="contact-detail-label">Director</span>
+            <span class="contact-detail-value">Ezgi Koruyan</span>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Email</span>
+            <span class="contact-detail-value"><a href="mailto:info@convalis.at">info@convalis.at</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Phone</span>
+            <span class="contact-detail-value"><a href="tel:+436641627680">+43 664 1627680</a></span>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail-label">Address</span>
+            <span class="contact-detail-value">Heuplatz 1, 9020 Klagenfurt am Wörthersee, Austria</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form fade-up" onsubmit="return false">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">Name</label>
+            <input id="fname" type="text" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="email">E-Mail</label>
+            <input id="email" type="email" placeholder="your@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your goals..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="justify-self:start">
+          Send Message
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="Kurumsalkimlik/convalisorg.logotypeWhite.png" alt="Convalis Solutions" />
+        </div>
+        <p>Strategic B2B Solutions for a Connected World. Pioneering Tomorrow's Industry.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#about">About Convalis</a></li>
+          <li><a href="#services">Strategic Solutions</a></li>
+          <li><a href="#industries">Industries We Serve</a></li>
+          <li><a href="#sustainability">Sustainability</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Imprint</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Convalis Solutions FlexCo · FN 667131a · Klagenfurt am Wörthersee, Austria</span>
+        <span>ATU 828210629</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
